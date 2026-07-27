@@ -2,11 +2,12 @@
 name: closed-book-exam-focus
 description: >-
   Derive weighted exam topic priorities by cross-referencing past papers with
-  lecture slide indexes. Use for closed-book exam preparation, exam_lecture_summary,
-  or prioritization from oldResource and lectureSlides.
+  lecture slide indexes. Use for closed-book exam preparation, 闭卷考点, 考试重点,
+  exam_lecture_summary, prioritization from oldResource and lectureSlides,
+  or closed-book-exam-focus.
 disable-model-invocation: true
 metadata:
-  author: Youhan Huang
+  author: JohanHuang2005
   tool: Cursor Composer 2.5
 ---
 
@@ -101,5 +102,5 @@ metadata:
 
 ## Attribution
 
-- Author: Youhan Huang
+- Author: JohanHuang2005
 - Tool: Cursor Composer 2.5

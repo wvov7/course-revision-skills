@@ -1,149 +1,187 @@
-# note-single-lecture-skill
+# 课件复习 Skill 合集
 
-英方课复习 skill 合集仓库。根目录为 **note-single-lecture**（单讲笔记）；[`skills/`](skills/README.md) 目录含更多由 **Youhan Huang** 用 **Cursor Composer 2.5** 归纳的复习 workflow。
+把本地 Agent（**Cursor / Codex / Claude Code**）变成英方课（及其他课件 PDF/PPT）复习助手：单讲笔记、开卷索引、闭卷考点与全课要点。
 
-## Skill 一览
+安装后，在课件目录里对 Agent 说「用某个 skill …」即可。
 
-| 类别 | Skill | 说明 |
-|------|-------|------|
-| 根目录 | [note-single-lecture](SKILL.md) | 单讲：思维导图 → 提示词 → 课程笔记 |
-| 开卷 | [layered-index](skills/open-book/layered-index/SKILL.md) | 分层索引（Topic → PDF 页码） |
-| 闭卷 | [exam-focus](skills/closed-book/exam-focus/SKILL.md) | 考试重点与考点权重 |
-| 闭卷 | [full-course-highlights](skills/closed-book/full-course-highlights/SKILL.md) | 全部课件要点汇总 |
-| 闭卷 | [single-lecture-analysis](skills/closed-book/single-lecture-analysis/SKILL.md) | 单课件深入分析 |
+## Skill 选型
 
-详见 [skills/README.md](skills/README.md)。
+| 场景 | Skill | 默认产出 |
+|------|-------|----------|
+| 单讲中文笔记（思维导图 → 提示词 → 笔记） | `note-single-lecture` | `note-single-lecture/<stem>_课程笔记.md` |
+| 开卷：Topic → 课件文件名/页码索引 | `open-book-layered-index` | `revision_exam.md` |
+| 闭卷：历年题 × 课件 → 考点权重 | `closed-book-exam-focus` | `exam_lecture_summary.md` |
+| 闭卷：全部课件逐页要点 | `closed-book-full-course-highlights` | `exam_lecture_stat.md` |
+| 闭卷：单讲深入分析 | `closed-book-single-lecture-analysis` | `<Course>_L<n>_analysis.md` |
 
----
+扩展 skill（除 `note-single-lecture` 外）默认**不会自动触发**，调用时请写全 skill 名。
 
-## note-single-lecture
+## 一键安装（推荐）
 
-把一个 lecture PDF/PPT 整理成：
+需本机已安装 [Node.js](https://nodejs.org/)（用于 `npx`）：
 
-1. 思维导图 PNG
-2. 笔记生成提示词 MD
-3. 中文课程笔记 MD
+```bash
+npx skills add wvov7/note-single-lecture-skill -g -a cursor -a claude-code -a codex -y
+```
 
-## 安装
+只装某一个：
 
-把仓库放到 Codex skills 目录下，例如：
+```bash
+npx skills add wvov7/note-single-lecture-skill -g -a cursor --skill note-single-lecture -y
+```
+
+先查看仓库里有哪些 skill（应列出 **5** 个）：
+
+```bash
+npx skills add wvov7/note-single-lecture-skill --list
+```
+
+更新到最新版：再跑一遍上面的 `npx skills add ...` 即可。
+
+说明：`npx skills add -a cursor` 会把 skill 装到 `~/.agents/skills/`（并登记给 Cursor）。若 Cursor Agent 里仍看不到，再用下面的手动方式复制到 `~/.cursor/skills/`。
+
+## 备用：手动安装
+
+先克隆仓库，再把 `skills/*` 复制到各 Agent 的用户 skills 目录。
+
+```bash
+git clone https://github.com/wvov7/note-single-lecture-skill.git
+cd note-single-lecture-skill
+```
+
+**PowerShell（Windows）**
 
 ```powershell
-git clone https://github.com/wvov7/note-single-lecture.git C:\Users\asus\.codex\skills\note-single-lecture
+$src = Join-Path (Get-Location) "skills"
+foreach ($agent in @(".cursor", ".codex", ".claude", ".agents")) {
+  $dest = Join-Path $env:USERPROFILE "$agent\skills"
+  New-Item -ItemType Directory -Force -Path $dest | Out-Null
+  Copy-Item -Recurse -Force "$src\*" $dest
+}
 ```
 
-如果目录已存在，可以进入目录后更新：
+**bash（macOS / Linux）**
 
-```powershell
-cd C:\Users\asus\.codex\skills\note-single-lecture
-git pull
+```bash
+SRC="$(pwd)/skills"
+for agent in .cursor .codex .claude .agents; do
+  mkdir -p "$HOME/$agent/skills"
+  cp -R "$SRC"/* "$HOME/$agent/skills/"
+done
 ```
 
-## 使用方式
+落盘路径（全局）：
 
-在包含课件的工作目录中，让 Codex 使用该 skill，例如：
+| 方式 / Agent | 路径 |
+|--------------|------|
+| `npx … -a cursor` | `~/.agents/skills/<skill-name>/` |
+| Cursor 手动 / 经典个人目录 | `~/.cursor/skills/<skill-name>/` |
+| Codex | `~/.codex/skills/` 或 `~/.agents/skills/` |
+| Claude Code | `~/.claude/skills/<skill-name>/` |
+
+## 依赖（仅 `note-single-lecture` 需要）
+
+思维导图渲染依赖 Python 与 PDF 工具：
+
+```bash
+pip install -r requirements.txt
+```
+
+| 依赖 | 用途 | 安装提示 |
+|------|------|----------|
+| Python 3 | 跑 `scripts/render_mindmap.py` | 系统包或官网安装 |
+| Pillow | 渲染思维导图 PNG | 见上 `pip install` |
+| `pdftotext` / `pdftoppm` | 抽文本、渲页面图 | **Windows**：[poppler](https://github.com/oschwartz10612/poppler-windows/releases) 并加入 PATH；**macOS**：`brew install poppler`；**Linux**：`sudo apt install poppler-utils` |
+
+脚本位置（安装后）：`<skill-dir>/scripts/render_mindmap.py`。
+
+## 怎么调用
+
+在**包含课件**的工作目录里对 Agent 说：
 
 ```text
-用 note-single-lecture，根据仓库中的 lecture 5 先生成思维导图 PNG，再生成笔记提示词 MD，最后生成课程笔记 MD。
+用 note-single-lecture 处理 Lecture 5. AI-Led Development.pdf，先生成思维导图，再生成笔记提示词和课程笔记。
 ```
-
-如果目录中有多个可能的 lecture 文件，需要明确指定文件名，例如：
 
 ```text
-用 note-single-lecture 处理 Lecture 5. AI-Led Development.pdf。
+用 closed-book-full-course-highlights，把本目录全部课件做成逐页要点汇总。
 ```
-
-## 推荐复习方式
-
-生成课程笔记后，建议把最终笔记和原课件双开一起复习：
-
-推荐生成笔记后不要只看笔记本身，而是和课件双开对照复习，这样更利于理解、记忆和背诵。
-
-- 先看课程笔记，快速建立本讲的主题框架、关键概念和流程关系。
-- 再回到原课件，核对图示、表格、示例题和原文答案的细节。
-- 遇到示例、练习或带分点的原文答案时，以课件原文为准，用笔记中的中文解释辅助理解。
-- 复习前期可以依赖笔记梳理结构；临近考试或提交作业前，应回到课件逐项确认要求没有遗漏。
-
-这种方式可以避免只看整理后的笔记而忽略课件里的图示信息、英文术语和原始分点要求。
-
-## 输出目录
-
-假设源文件为：
 
 ```text
-Lecture 5. AI-Led Development.pdf
+用 closed-book-exam-focus，结合 @oldResource 历年题和课件，输出考点权重与复习优先级。
 ```
-
-中间产物会放在：
 
 ```text
-note-single-lecture-work/Lecture 5. AI-Led Development/
+用 closed-book-single-lecture-analysis 深入分析 Lecture 3。
 ```
-
-包括：
-
-- 抽取文本
-- 渲染页图片
-- `outline.json`
-- `Lecture 5. AI-Led Development_思维导图.png`
-- `Lecture 5. AI-Led Development_笔记生成提示词.md`
-- 其他临时检查文件
-
-最终课程笔记只放在：
 
 ```text
-note-single-lecture/Lecture 5. AI-Led Development_课程笔记.md
+用 open-book-layered-index，为开卷考试做 Topic → PDF 页码分层索引。
 ```
 
-## 关键规则
+目录里有多个 PDF/PPT 时，**必须指定文件名**，避免选错课件。
 
-- 笔记必须按主题组织，不按 `Slide 1`、`Slide 2` 逐页整理。
-- 关键术语保留英文名，例如 `AI 主导开发（AI-Led Development）`。
-- 图示、截图、表格不能只略过，要解释其含义。
-- 示例、练习、quiz、past-paper question 必须处理答案。
-- 如果课件给了答案，必须完整保留原文答案，尤其编号列表、分点回答、`(a)` / `(b)` 子项等结构，然后再给中文翻译或解释。
-- 如果课件没有答案，才写 `补充参考答案（Supplemental Reference Answer）`。
-- 默认忽略非课程内容，例如开头讲师信息、结尾邮箱、论坛、Questions/Q&A 渠道。
+## 推荐复习流水线
 
-## 依赖
+**闭卷**
 
-推荐本机可用：
+1. `closed-book-full-course-highlights` — 建立全课覆盖清单  
+2. `closed-book-exam-focus` — 按历年题排优先级  
+3. `note-single-lecture` 或 `closed-book-single-lecture-analysis` — 对高权重单讲深挖  
 
-- Python 3
-- Pillow
-- `pdftotext`
-- `pdftoppm`
+**开卷**
 
-其中思维导图渲染脚本位于：
+1. `open-book-layered-index` — 做可检索索引  
+2. 需要理解时再用 `note-single-lecture` 补笔记  
 
-```text
-scripts/render_mindmap.py
-```
+生成笔记后，建议**笔记与原课件双开**对照：先看笔记框架，再回课件核对图示、英文术语和原文答案。
+
+## 输出目录（`note-single-lecture`）
+
+源文件示例：`Lecture 5. AI-Led Development.pdf`
+
+| 类型 | 路径 |
+|------|------|
+| 中间产物 | `note-single-lecture-work/Lecture 5. AI-Led Development/`（抽取文本、页图、`outline.json`、思维导图、提示词等） |
+| 终稿笔记 | `note-single-lecture/Lecture 5. AI-Led Development_课程笔记.md` |
 
 ## 仓库结构
 
 ```text
 .
-├── SKILL.md                          # note-single-lecture（根 skill）
-├── skills/
-│   ├── README.md
-│   ├── open-book/
-│   │   └── layered-index/
-│   └── closed-book/
-│       ├── exam-focus/
-│       ├── full-course-highlights/
-│       └── single-lecture-analysis/
-├── agents/
-│   └── openai.yaml
-├── references/
-│   └── lecture4-example.md
-└── scripts/
-    └── render_mindmap.py
+├── README.md
+├── LICENSE
+├── requirements.txt
+└── skills/
+    ├── note-single-lecture/
+    │   ├── SKILL.md
+    │   ├── agents/openai.yaml
+    │   ├── scripts/render_mindmap.py
+    │   └── references/lecture4-example.md
+    ├── open-book-layered-index/
+    ├── closed-book-exam-focus/
+    ├── closed-book-full-course-highlights/
+    └── closed-book-single-lecture-analysis/
 ```
+
+## 故障排查
+
+| 现象 | 处理 |
+|------|------|
+| `git` / `npx` 连不上 GitHub | 检查系统/代理；本仓库部分环境配置了 `http://127.0.0.1:7890`，代理未开时会失败 |
+| 思维导图报错缺 Pillow | `pip install -r requirements.txt` |
+| 找不到 `pdftotext` / `pdftoppm` | 安装 poppler 并确认在 PATH 中 |
+| Agent 说没有该 skill | 确认已安装到对应 Agent 的 `skills` 目录；重启 Agent / 新开对话后再试 |
+| 扩展 skill 从不自动出现 | 正常：需在提示里写全名，例如「用 closed-book-exam-focus …」 |
+| 多课件选错文件 | 提示里写清完整文件名 |
 
 ## 贡献者
 
 | 贡献 | 作者 | 工具 |
 |------|------|------|
-| `note-single-lecture` 及脚本 | Bowen Qu | — |
-| `skills/` 下扩展 workflow | Youhan Huang | Cursor Composer 2.5 |
+| `note-single-lecture` 及脚本 | wvov7 | Codex |
+| 开卷 / 闭卷扩展 workflow | JohanHuang2005 | Cursor Composer 2.5 |
+
+## License
+
+MIT

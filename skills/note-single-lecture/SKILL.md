@@ -1,6 +1,14 @@
 ---
 name: note-single-lecture
-description: "Create high-fidelity study notes for one lecture PDF/PPT using a generated mind map first. Store intermediate artifacts in note-single-lecture-work/pdf-stem/ and final notes in note-single-lecture/. Write descriptive prose mainly in Chinese, preserve key English terms and important English descriptive source sentences, and preserve original answers and complete concept definitions without visible source-label boilerplate; when preserving an English descriptive sentence, attach its direct Chinese translation immediately in the same paragraph."
+description: >-
+  Create high-fidelity study notes for one lecture PDF/PPT using a generated mind map first.
+  Store intermediate artifacts in note-single-lecture-work/<pdf-stem>/ and final notes in note-single-lecture/.
+  Write descriptive prose mainly in Chinese, preserve key English terms and important English descriptive source sentences,
+  and preserve original answers and complete concept definitions. Use when the user asks for 单讲笔记, 课程笔记,
+  lecture notes, mind-map notes, or note-single-lecture.
+metadata:
+  author: wvov7
+  tool: Codex
 ---
 
 # Note Single Lecture

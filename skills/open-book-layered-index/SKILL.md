@@ -2,11 +2,11 @@
 name: open-book-layered-index
 description: >-
   Construct hierarchical open-book exam indexes that map topics to lecture PDF
-  file names and page numbers. Use for open-book revision, revision_exam.md,
-  course map, or slide page lookup without explanatory prose.
+  file names and page numbers. Use for open-book revision, 开卷索引, revision_exam.md,
+  course map, slide page lookup, or open-book-layered-index without explanatory prose.
 disable-model-invocation: true
 metadata:
-  author: Youhan Huang
+  author: JohanHuang2005
   tool: Cursor Composer 2.5
 ---
 
@@ -101,5 +101,5 @@ Mermaid 概览：Block → 课件文件列表
 
 ## Attribution
 
-- Author: Youhan Huang
+- Author: JohanHuang2005
 - Tool: Cursor Composer 2.5

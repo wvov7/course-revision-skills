@@ -3,10 +3,11 @@ name: closed-book-full-course-highlights
 description: >-
   Produce page-ordered highlight summaries for all lecture PDFs in a course,
   marking multi-page topics as high-priority. Use for closed-book full-course
-  review, exam_lecture_stat Part 1, or complete slide coverage reports.
+  review, 全课要点, exam_lecture_stat, complete slide coverage reports,
+  or closed-book-full-course-highlights.
 disable-model-invocation: true
 metadata:
-  author: Youhan Huang
+  author: JohanHuang2005
   tool: Cursor Composer 2.5
 ---
 
@@ -82,5 +83,5 @@ Priority marker: repeated across multiple pages within or across lectures.
 
 ## Attribution
 
-- Author: Youhan Huang
+- Author: JohanHuang2005
 - Tool: Cursor Composer 2.5

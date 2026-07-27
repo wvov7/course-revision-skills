@@ -3,10 +3,11 @@ name: closed-book-single-lecture-analysis
 description: >-
   Perform in-depth analysis of one or more lecture PDFs with logic reordering
   and tiered depth by topic frequency. Use for closed-book single-lecture study,
-  conceptual deep dives, or batch continuation across lecture numbers.
+  单讲分析, conceptual deep dives, batch continuation across lecture numbers,
+  or closed-book-single-lecture-analysis.
 disable-model-invocation: true
 metadata:
-  author: Youhan Huang
+  author: JohanHuang2005
   tool: Cursor Composer 2.5
 ---
 
@@ -107,5 +108,5 @@ metadata:
 
 ## Attribution
 
-- Author: Youhan Huang
+- Author: JohanHuang2005
 - Tool: Cursor Composer 2.5
