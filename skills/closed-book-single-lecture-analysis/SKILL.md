@@ -92,7 +92,7 @@ metadata:
 - PDF 图像层与文本层同等重要
 - 不得输出与课件矛盾的通用知识
 
-## Invocation Examples
+## Examples
 
 ```text
 使用 closed-book-single-lecture-analysis：@lectureSlides 分析 L1。多页概念完整展开，单页概念简要概括。
@@ -101,6 +101,8 @@ metadata:
 ```text
 使用 closed-book-single-lecture-analysis，继续 L7–L8，须包含 PDF 图示内容。
 ```
+
+Short anonymized sample: `references/sample-output.md`.
 
 ## Relation to Root Skill
 

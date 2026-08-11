@@ -75,11 +75,13 @@ Priority marker: repeated across multiple pages within or across lectures.
 - 页码区间须连续、无重叠遗漏
 - 与 `single-lecture-analysis` 区分：本 skill 覆盖全课、按原序；后者深入单讲、按逻辑重组
 
-## Invocation Examples
+## Examples
 
 ```text
 使用 closed-book-full-course-highlights：@lectureSlides 逐页概括全部课件要点，多页出现的概念标注高优先级，输出 exam_lecture_stat.md。
 ```
+
+Short anonymized sample: `references/sample-output.md`.
 
 ## Attribution
 

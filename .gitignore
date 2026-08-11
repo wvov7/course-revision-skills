@@ -1,3 +1,7 @@
+.egg-info/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
 __pycache__/
 *.py[cod]
 .venv/
@@ -5,6 +9,8 @@ venv/
 .env
 .DS_Store
 Thumbs.db
+dist/
+build/
 note-single-lecture-work/
 note-single-lecture/
 *.png

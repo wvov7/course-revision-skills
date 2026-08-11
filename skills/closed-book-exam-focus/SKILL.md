@@ -90,7 +90,7 @@ metadata:
 - 每条考点须可回溯至具体 PDF 与页码
 - 仅保留一张 Master Topic Table，避免重复排序表
 
-## Invocation Examples
+## Examples
 
 ```text
 使用 closed-book-exam-focus：@oldResource @lectureSlides 生成 exam_lecture_summary.md，按权重降序列出考点及对应页码。
@@ -99,6 +99,8 @@ metadata:
 ```text
 使用 closed-book-exam-focus，根据课件回答 @期末考试 全部题目并写入 answer.md，每题附 PDF 页码依据。
 ```
+
+Short anonymized sample: `references/sample-output.md`.
 
 ## Attribution
 

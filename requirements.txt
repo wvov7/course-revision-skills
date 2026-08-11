@@ -1,1 +1,3 @@
+# Runtime dependency for note-single-lecture mind-map rendering.
+# Dev tools: pip install -e ".[dev]"  (see pyproject.toml)
 Pillow>=10

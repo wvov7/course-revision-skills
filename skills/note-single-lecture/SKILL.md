@@ -13,6 +13,12 @@ metadata:
 
 # Note Single Lecture
 
+## Applicability
+
+- User asks for 单讲笔记, 课程笔记, lecture notes, mind-map notes, or `note-single-lecture`
+- Input is one lecture PDF/PPT (ask which file if several candidates exist)
+- Desired pipeline: mind map → note-generation prompt → Chinese classroom notes
+
 ## Output Contract
 
 For one lecture file, create these workspace-relative output folders unless the user asks otherwise:
@@ -227,6 +233,10 @@ for i, line in enumerate(text.splitlines(), 1):
 print(suspect[:50])
 ```
 
-## Example Reference
+## Examples
+
+```text
+用 note-single-lecture 处理 Lecture 5. AI-Led Development.pdf，先生成思维导图，再生成笔记提示词和课程笔记。
+```
 
 For the target style and fidelity, read `references/lecture4-example.md` when the user asks for this workflow or when output structure is unclear. It summarizes the Lecture 4 example process: source PDF + user mind map + final theme-based notes.

@@ -1,0 +1,44 @@
+﻿[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "course-revision-skills"
+version = "0.1.0"
+description = "Course Revision Skills — Agent skill pack for final-exam prep and daily lecture study (notes, open-book index, closed-book exam prep)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "wvov7" }]
+keywords = [
+  "agent-skills",
+  "exam-revision",
+  "lecture-notes",
+  "cursor",
+  "codex",
+  "claude-code",
+]
+dependencies = [
+  "Pillow>=10",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "ruff>=0.9",
+]
+
+[tool.setuptools]
+packages = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["skills/note-single-lecture/scripts"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+src = ["skills/note-single-lecture/scripts", "scripts", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

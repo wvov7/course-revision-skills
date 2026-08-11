@@ -89,7 +89,7 @@ Mermaid 概览：Block → 课件文件列表
 - 缩写首次出现须含全称
 - 合并或删除旧版中间文件前须经用户确认
 
-## Invocation Examples
+## Examples
 
 ```text
 使用 open-book-layered-index：@lectureSlides 生成 revision_exam.md。Layer 1–3 为分层索引，不包含知识点解释。
@@ -98,6 +98,8 @@ Mermaid 概览：Block → 课件文件列表
 ```text
 使用 open-book-layered-index，结合 @oldResource 在 Appendix 中追加考点频率与页码指向表。
 ```
+
+Short anonymized sample: `references/sample-output.md`.
 
 ## Attribution
 
