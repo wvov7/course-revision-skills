@@ -1,4 +1,4 @@
-﻿# Changelog
+# Changelog
 
 All notable changes to this project will be documented in this file.
 
@@ -11,7 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Rename repository to **`course-revision-skills`** (Course Revision Skills / 课程复习 Skill 合集)
 - Public about copy: final-exam prep and daily study; install path `wvov7/course-revision-skills`
-- README: add “why this pack vs writing your own skill” (multi-user validation; related course averages around ~90)
+- README: add “why this pack vs writing your own skill” (multi-user validation on QMUL / BUPT joint-programme courses; related course averages around ~90)
+- Fix `pyproject.toml` UTF-8 BOM that broke CI `pip install -e` / pytest config parsing
+- CI installs pytest/ruff directly (skill pack is not an installable app package)
 
 ## [0.1.0] - 2026-03-24
 

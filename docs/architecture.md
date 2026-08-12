@@ -1,4 +1,4 @@
-﻿# Architecture
+# Architecture
 
 **Public name:** Course Revision Skill Pack（课程复习 Skill 合集）— for final-exam prep and day-to-day lecture study.  
 **Repo path (install):** `wvov7/course-revision-skills`

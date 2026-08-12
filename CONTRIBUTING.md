@@ -1,4 +1,4 @@
-﻿# Contributing
+# Contributing
 
 Thanks for helping improve this Agent Skill pack. Contributions are welcome in Chinese or English.
 
@@ -23,7 +23,9 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate
 # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-pip install -e ".[dev]"
+pip install "pytest>=8" "ruff>=0.9"
+# optional metadata install (not required for CI):
+# pip install -e ".[dev]"
 ```
 
 ### Local checks

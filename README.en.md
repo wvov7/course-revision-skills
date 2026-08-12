@@ -1,4 +1,4 @@
-﻿# Course Revision Skill Pack
+# Course Revision Skill Pack
 
 **课程复习 Skill 合集** — Agent skills for **final-exam prep** and **day-to-day study**
 
@@ -18,7 +18,7 @@ One-off “write me a revision skill” prompts usually lack stable output contr
 
 | Point | Detail |
 |-------|--------|
-| Real-world validation | Refined by multiple people on real courses—not a one-shot prompt draft |
+| Real-world validation | Used and iterated by multiple people on **Queen Mary University of London** courses in the **BUPT–QMUL** (Beijing University of Posts and Telecommunications) joint programme—not a one-shot prompt draft |
 | Outcome signal | Users’ related course averages were around **~90 / 100** (results still vary by background and exam format) |
 | Full scenario coverage | Daily notes ↔ open-book index ↔ closed-book weights / full-course highlights / deep single-lecture analysis |
 | Predictable contracts | Default paths and structures are fixed in each `SKILL.md` for review against slides and for community iteration |
