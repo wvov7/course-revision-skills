@@ -10,7 +10,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS_DIR = ROOT / "skills"
 EXPECTED_COUNT = 5
-AUTO_INVOKE_ALLOWED = {"note-single-lecture"}
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DESC_MAX = 1024
 
@@ -113,9 +112,8 @@ def validate_skill(skill_dir: Path) -> list[str]:
         errors.append(f"{skill_dir.name}: description length {len(description)} > {DESC_MAX}")
 
     disable = meta.get("disable-model-invocation")
-    if skill_dir.name not in AUTO_INVOKE_ALLOWED:
-        if disable is not True:
-            errors.append(f"{skill_dir.name}: extension skills must set disable-model-invocation: true")
+    if disable is not None and not isinstance(disable, bool):
+        errors.append(f"{skill_dir.name}: disable-model-invocation must be a boolean")
 
     return errors
 

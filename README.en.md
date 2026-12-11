@@ -35,7 +35,7 @@ Grades depend on many factors; the pack is a battle-tested workflow, not a score
 | Closed-book: page-ordered highlights for all lectures | `closed-book-full-course-highlights` | `exam_lecture_stat.md` |
 | Closed-book: deep analysis of one lecture | `closed-book-single-lecture-analysis` | `<Course>_L<n>_analysis.md` |
 
-Extension skills (everything except `note-single-lecture`) do **not** auto-invoke; name the skill explicitly.
+All 5 skills support automatic discovery and model invocation, or you can name a skill explicitly.
 
 ## Install (recommended)
 

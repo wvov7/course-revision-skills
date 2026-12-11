@@ -35,7 +35,7 @@
 | 闭卷：全部课件逐页要点 | `closed-book-full-course-highlights` | `exam_lecture_stat.md` |
 | 闭卷：单讲深入分析 | `closed-book-single-lecture-analysis` | `<Course>_L<n>_analysis.md` |
 
-扩展 skill（除 `note-single-lecture` 外）默认**不会自动触发**，调用时请写全 skill 名。
+全部 5 个 skill 均支持 Agent 自动发现与触发，调用时也可以直接写全 skill 名。
 
 ## 一键安装（推荐）
 
@@ -221,7 +221,7 @@ pip install -r requirements.txt
 | 思维导图报错缺 Pillow | `pip install -r requirements.txt` |
 | 找不到 `pdftotext` / `pdftoppm` | 安装 poppler 并确认在 PATH 中 |
 | Agent 说没有该 skill | 确认已安装到对应 Agent 的 `skills` 目录；重启 Agent / 新开对话后再试 |
-| 扩展 skill 从不自动出现 | 正常：需在提示里写全名，例如「用 closed-book-exam-focus …」 |
+| 期望精准调用指定 skill | 可在提示里直接写全名，例如「用 closed-book-exam-focus …」 |
 | 多课件选错文件 | 提示里写清完整文件名 |
 
 ## 贡献
@@ -233,7 +233,7 @@ pip install -r requirements.txt
 | 贡献 | 作者 | 工具 |
 |------|------|------|
 | `note-single-lecture` 及脚本 | wvov7 | Codex |
-| 开卷 / 闭卷扩展 workflow | JohanHuang2005 | Cursor Composer 2.5 |
+| 开卷 / 闭卷扩展 workflow | JohanHuang2005 | Cursor、Antigravity |
 
 ## License
 

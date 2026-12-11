@@ -21,7 +21,7 @@ Boundaries:
 - Full-course highlights stay in **slide order**; single-lecture analysis may **reorder** by logic.
 - `note-single-lecture` owns the mind-map + classroom-note pipeline; closed-book analysis owns exam-oriented deep prose.
 
-Only `note-single-lecture` is intended for automatic discovery. Extension skills set `disable-model-invocation: true` and must be named explicitly.
+All 5 skills support automatic discovery and model invocation, and can also be named explicitly.
 
 ## Recommended pipelines
 
