@@ -5,7 +5,6 @@ description: >-
   lecture slide indexes. Use for closed-book exam preparation, 闭卷考点, 考试重点,
   exam_lecture_summary, prioritization from oldResource and lectureSlides,
   or closed-book-exam-focus.
-disable-model-invocation: true
 metadata:
   author: JohanHuang2005
   tool: Cursor Composer 2.5

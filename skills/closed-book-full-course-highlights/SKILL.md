@@ -5,7 +5,6 @@ description: >-
   marking multi-page topics as high-priority. Use for closed-book full-course
   review, 全课要点, exam_lecture_stat, complete slide coverage reports,
   or closed-book-full-course-highlights.
-disable-model-invocation: true
 metadata:
   author: JohanHuang2005
   tool: Cursor Composer 2.5

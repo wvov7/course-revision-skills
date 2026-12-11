@@ -4,7 +4,6 @@ description: >-
   Construct hierarchical open-book exam indexes that map topics to lecture PDF
   file names and page numbers. Use for open-book revision, 开卷索引, revision_exam.md,
   course map, slide page lookup, or open-book-layered-index without explanatory prose.
-disable-model-invocation: true
 metadata:
   author: JohanHuang2005
   tool: Cursor Composer 2.5

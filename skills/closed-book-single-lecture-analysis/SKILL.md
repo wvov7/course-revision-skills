@@ -5,7 +5,6 @@ description: >-
   and tiered depth by topic frequency. Use for closed-book single-lecture study,
   单讲分析, conceptual deep dives, batch continuation across lecture numbers,
   or closed-book-single-lecture-analysis.
-disable-model-invocation: true
 metadata:
   author: JohanHuang2005
   tool: Cursor Composer 2.5
