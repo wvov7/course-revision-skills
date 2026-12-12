@@ -34,7 +34,7 @@ metadata:
 # <Course> Open-Book Index
 
 ## Layer 1 — Course Blocks
-Mermaid 概览：Block → 课件文件列表
+Mermaid 概览：Block → 课件文件列表，并用有向关系/简短标签串联各模块间的前后依赖与课程编排逻辑（若课程分单元/大模块，附极简“模块核心与串联关系”摘要，保持轻量化、不展开单知识点正文解释）
 
 ## Layer 2 — Per-Lecture Index Tables
 ### <PDF filename>
@@ -63,7 +63,7 @@ Mermaid 概览：Block → 课件文件列表
 
 ### 2. Layer 1 — Course blocks
 
-按主题将课程划分为若干 Block；每 Block 映射一组课件文件。输出 Mermaid 分层概览。
+按主题或课程单元将课程划分为若干 Block；每 Block 映射一组课件文件。输出 Mermaid 分层概览，并在课程分单元/大模块时用有向关系与极简要点标出各模块的核心定位、前后依赖/演进关系及教学顺序逻辑（仅作宏观导航，不展开单个知识点的长篇解释）。
 
 ### 3. Layer 2 — Lecture index tables
 

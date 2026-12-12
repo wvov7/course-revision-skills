@@ -27,6 +27,11 @@ metadata:
 ```markdown
 # <Course> Full-Course Highlights
 
+## Course Structure & Module Connections（若课程分单元/大模块）
+- 模块划分（Unit / Block → 对应讲次与核心主题）
+- 模块间依赖与串联关系（如：工程直觉 → 应用场景 → 底层数学 → 渲染闭环）
+- 课程编排顺序背后的教学逻辑
+
 ## Lecture N: <title>
 **Learning objectives**: …
 **Topics by page range**:
@@ -58,6 +63,14 @@ Priority marker: repeated across multiple pages within or across lectures.
 - 统计各概念在课件中的出现页数
 - 跨页重复：标注高优先级
 - 单页单次：简要记录，保留完整性
+
+### 3.5 Module & Unit Synthesis（分单元/大模块课程）
+
+若课程包含明显的单元（Unit）或大模块划分：
+
+- 在逐讲要点之前增加 `## Course Structure & Module Connections` 概览区块
+- 提炼每个模块的核心主题与学习目标
+- 分析模块之间的前后依赖、理论与实践映射关系，以及课程按此顺序编排的原因，帮助学习者先建立全局认知再进入逐页细节
 
 ### 4. Large-course execution
 
